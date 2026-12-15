@@ -224,6 +224,79 @@ nav a:hover{background:#ede0d3;color:#2a1912}
 .gal img{height:100%;object-fit:cover}
 @media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}}
 @media(max-width:760px){.bar{height:auto;flex-wrap:wrap;gap:8px 12px;padding:8px 0}.logo{order:1}.bar>.btn{order:2;padding:9px 16px;font-size:.85rem}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:0 0 auto}}
+/* ===== update: centered headings, cones between two pictures, centered gallery rows, bigger fit-to-screen hero, iPad / laptop / phone ===== */
+:root{--hh:72px}
+@media(max-width:940px){:root{--hh:112px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,video{max-width:100%}
+
+/* headings in the middle */
+#designs h2,#work h2,#prices h2,#color h2,#cones h2{margin-left:auto;margin-right:auto;text-align:center}
+#designs .sub,#work .sub,#prices .sub,#color .sub,#cones .sub,.grp .sub{margin-left:auto;margin-right:auto;text-align:center}
+.grp h3,.menu h3,.menu .note,.spec h3,.spec p{text-align:center}
+
+/* gallery: last row always in the middle (feet + hand pictures of Simple & elegant) */
+.gal{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g,14px);--c:4;--g:14px;column-width:auto}
+.gal button{box-sizing:border-box;margin:0;flex:0 0 auto;width:calc((100% - (var(--c) - 1) * var(--g)) / var(--c))}
+@media(max-width:899px){.gal{--c:3}}
+@media(max-width:640px){.gal{--c:2;--g:10px}}
+
+/* Natural henna cones: text sits between the two pictures */
+.cones{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:center}
+.cones .pics{display:contents}
+.cones .pics img{aspect-ratio:3/4;height:auto;width:100%}
+.cones .pics img:first-child{grid-column:1;grid-row:1}
+.cones .pics img:last-child{grid-column:3;grid-row:1}
+.cones>div:not(.pics){grid-column:2;grid-row:1}
+@media(max-width:899px){
+ .cones{grid-template-columns:minmax(0,1fr);max-width:560px;gap:30px}
+ .cones .pics img{width:min(100%,380px);justify-self:center}
+ .cones .pics img:first-child{grid-column:1;grid-row:1}
+ .cones>div:not(.pics){grid-column:1;grid-row:2}
+ .cones .pics img:last-child{grid-column:1;grid-row:3}
+}
+
+/* header: fits iPad, phones and laptops */
+@media(max-width:940px){
+ .bar{height:auto;flex-wrap:wrap;gap:8px 12px;padding:8px 20px}
+ .logo{order:1}.bar>.btn{order:2;padding:9px 18px;font-size:.9rem}
+ nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;justify-content:center;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}nav a{flex:0 0 auto}
+}
+@media(max-width:640px){nav{justify-content:flex-start}}
+
+/* first part: bigger, and fits the screen */
+.herow{min-height:100vh;min-height:calc(100svh - var(--hh))}
+.herow>.hero{width:min(1240px,100%)}
+.hero{padding:clamp(20px,4svh,44px) 24px clamp(12px,2svh,24px);gap:clamp(22px,4svh,40px)}
+.hlogo{width:min(210px,54vw);margin-bottom:clamp(12px,2.4svh,24px)}
+.hero h1{white-space:normal;text-wrap:balance;font-size:clamp(2.3rem,9.4vw,3.7rem);line-height:1.1}
+.hero p.lead{max-width:34ch;font-size:clamp(1.1rem,3.7vw,1.35rem);line-height:1.6}
+.hero .btn{padding:14px 32px;font-size:1.05rem}
+.hero .arch{max-width:none;width:min(78vw,clamp(200px,calc((100svh - var(--hh) - 380px) * .75),440px))}
+.explore{margin:0 auto clamp(14px,3svh,34px)}
+@media(min-width:900px) and (min-aspect-ratio:11/10){
+ .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(32px,5vw,80px)}
+ .hero h1{font-size:min(clamp(2.6rem,4.8vw,4.9rem),8svh)}
+ .hero p.lead{max-width:30ch;font-size:min(clamp(1.15rem,1.7vw,1.45rem),2.5svh)}
+ .hlogo{width:min(clamp(170px,17vw,250px),22svh)}
+ .hero .arch{width:min(100%,calc((100svh - var(--hh) - 245px) * .75),480px)}
+}
+@media(max-height:620px) and (orientation:landscape){.herow{min-height:0}}
+
+/* Everyday designs: vertically centred beside Weddings and special occasions */
+.prices .menu:first-child{align-self:center}
+
+/* Explore button: clear gap below the photo frame */
+.hero{padding-bottom:clamp(48px,6.5svh,68px)}
+.explore{margin-top:clamp(6px,1.5svh,16px)}
+
+/* Weddings and special occasions: heading a little higher, still centred */
+.prices .menu:last-child h3{position:relative;top:-18px;margin-bottom:10px}
+
+/* touch screens: comfortable tap sizes */
+@media(hover:none){nav a{padding:9px 16px}.tabs button{padding:12px 20px}}
 </style>
 </head>
 <body id="top">
